@@ -1,0 +1,98 @@
+name: Water purifier
+products:
+  - id: yfcnbkhejszoefwo
+    manufacturer: A2O
+    model: Pure
+# Read-only on purpose: the reset datapoints (10, 17, 19, 20) are not listed.
+entities:
+  - entity: sensor
+    name: TDS out
+    icon: "mdi:water-opacity"
+    dps:
+      - id: 1
+        name: sensor
+        type: integer
+        unit: ppm
+        class: measurement
+  - entity: sensor
+    name: PP filter
+    icon: "mdi:air-filter"
+    dps:
+      - id: 3
+        name: sensor
+        type: integer
+        unit: "%"
+        class: measurement
+      - id: 26
+        name: days_left
+        type: integer
+        optional: true
+  - entity: sensor
+    name: RO filter
+    icon: "mdi:air-filter"
+    dps:
+      - id: 5
+        name: sensor
+        type: integer
+        unit: "%"
+        class: measurement
+      - id: 28
+        name: days_left
+        type: integer
+        optional: true
+  - entity: sensor
+    name: CBPA filter
+    icon: "mdi:air-filter"
+    dps:
+      - id: 6
+        name: sensor
+        type: integer
+        unit: "%"
+        class: measurement
+      - id: 29
+        name: days_left
+        type: integer
+        optional: true
+  - entity: sensor
+    name: Water total
+    class: water
+    dps:
+      - id: 9
+        name: sensor
+        type: integer
+        unit: L
+        class: total_increasing
+        mapping:
+          - scale: 10
+  - entity: sensor
+    class: enum
+    translation_key: status
+    dps:
+      - id: 16
+        name: sensor
+        type: string
+        mapping:
+          - dps_val: purified
+            value: working
+          - dps_val: heating
+            value: heating
+          - dps_val: standby
+            value: standby
+          - dps_val: washing
+            value: washing
+          - dps_val: sterilization
+            value: sterilizing
+  - entity: binary_sensor
+    class: problem
+    category: diagnostic
+    dps:
+      - id: 23
+        name: sensor
+        type: bitfield
+        mapping:
+          - dps_val: 0
+            value: false
+          - value: true
+      - id: 23
+        name: fault_code
+        type: bitfield
